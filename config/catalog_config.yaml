@@ -1,0 +1,91 @@
+# 医保目录对齐网关 - 主配置文件
+
+# 服务标识
+service:
+  name: catalog-align-gateway
+  version: "1.0.0"
+  description: 医保目录版本对齐引擎 — 面向医技系统的目录-字典协同追踪网关
+
+# 轮询配置
+polling:
+  # 定期轮询间隔（秒），默认 3600 秒（1小时）
+  interval_seconds: 3600
+  # 是否启用定期轮询
+  enabled: true
+
+# 告警阈值配置
+alert_thresholds:
+  # 漂移严重度映射（severity_score: 1-5）
+  drift_severity_mapping:
+    "1": INFO      # 轻微偏离，仅记录
+    "2": WARNING   # 轻度偏离，建议关注
+    "3": WARNING   # 中度偏离，需要处理
+    "4": ERROR     # 重度偏离，必须处理
+    "5": CRITICAL  # 严重偏离，紧急处理
+
+  # 漂移率告警阈值（百分比）
+  drift_rate_warning: 5.0    # 漂移率超过 5% 触发警告
+  drift_rate_critical: 15.0  # 漂移率超过 15% 触发严重告警
+
+  # 最小告警严重度（低于此值的告警将被过滤）
+  min_alert_severity: 2
+
+# 默认目录版本
+default_catalog_version:
+  # 默认使用的目录版本标识
+  version_tag: "v2026a"
+  # 版本切换前检查天数
+  pre_switch_check_days: 7
+
+# 对齐状态机配置
+alignment:
+  # 未知状态超时（秒），超过此时间未同步转为 UNKNOWN
+  unknown_timeout_seconds: 86400  # 24小时
+  # 状态变更后重新检查间隔（秒）
+  recheck_interval_seconds: 300  # 5分钟
+
+# 审计链配置
+audit:
+  # 审计日志目录
+  log_dir: ./logs
+  # 是否启用 HMAC 审计链
+  hmac_enabled: true
+  # 审计日志保留天数
+  retention_days: 90
+
+# API 配置
+api:
+  # CORS 允许的源（用于院内部系统访问）
+  cors_origins:
+    - "http://localhost:3000"
+    - "http://localhost:8000"
+    - "http://127.0.0.1:8000"
+  # 请求超时（秒）
+  request_timeout: 30
+  # 最大并发检查数
+  max_concurrent_checks: 5
+
+# 数据库配置
+database:
+  # SQLite 数据库文件
+  db_path: ./data/alignment.db
+  # 连接池大小
+  pool_size: 5
+  # 查询超时（秒）
+  query_timeout: 10
+
+# 报告配置
+reports:
+  # HTML 报告模板路径
+  html_template: ./templates/alignment_report.html
+  # JSON 报告输出目录
+  json_output_dir: ./data/reports
+  # 是否在报告中包含 HMAC 审计链
+  include_audit_chain: true
+
+# 数据目录
+data:
+  # 样例数据目录（用于测试）
+  sample_dir: ./data
+  # 缓存目录
+  cache_dir: ./data/cache

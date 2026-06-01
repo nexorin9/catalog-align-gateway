@@ -1,0 +1,22 @@
+{
+  "mappings": [
+    {
+      "test_code": "T001",
+      "drug_code": "D001",
+      "mapping_version": "v2026a",
+      "update_timestamp": "2026-06-01T09:00:00"
+    },
+    {
+      "test_code": "T002",
+      "drug_code": "D002",
+      "mapping_version": "v2025b",
+      "update_timestamp": "2026-05-15T14:30:00"
+    },
+    {
+      "test_code": "T003",
+      "drug_code": "D003",
+      "mapping_version": null,
+      "update_timestamp": "2026-04-01T08:00:00"
+    }
+  ]
+}

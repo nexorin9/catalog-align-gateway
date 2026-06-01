@@ -1,0 +1,31 @@
+{
+  "snapshot_id": "SNAP001",
+  "hospital_code": "H001",
+  "snapshot_date": "2026-06-01T10:00:00",
+  "entries": [
+    {
+      "drug_id": "D001",
+      "drug_name": "阿莫西林胶囊",
+      "spec": "0.5g×12粒",
+      "unit": "盒",
+      "catalog_version_tag": "v2026a",
+      "update_timestamp": "2026-06-01T09:00:00"
+    },
+    {
+      "drug_id": "D002",
+      "drug_name": "布洛芬片",
+      "spec": "0.2g×20片",
+      "unit": "盒",
+      "catalog_version_tag": "v2025b",
+      "update_timestamp": "2026-05-15T14:30:00"
+    },
+    {
+      "drug_id": "D003",
+      "drug_name": "对乙酰氨基酚片",
+      "spec": "0.5g×10片",
+      "unit": "盒",
+      "catalog_version_tag": null,
+      "update_timestamp": "2026-04-01T08:00:00"
+    }
+  ]
+}

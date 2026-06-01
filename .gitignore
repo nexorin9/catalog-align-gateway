@@ -1,0 +1,65 @@
+# Environment & secrets
+.env
+.env.local
+.env.*.local
+
+# Python
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg
+*.egg-info/
+dist/
+build/
+*.whl
+
+# Testing
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.tox/
+
+# Node (if any)
+node_modules/
+
+# Build artifacts
+*.so
+*.dll
+*.dylib
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Logs & temp
+logs/
+*.log
+tmp/
+temp/
+*.tmp
+*.temp
+
+# Data (runtime)
+data/*.json
+data/*.db
+data/*.sqlite
+!data/sample_*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Project metadata (round-level, not project-level)
+score.json
+progress.txt
+*.approved
+GATE_PHASE3.txt

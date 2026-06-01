@@ -1,0 +1,19 @@
+version: "3.8"
+
+services:
+  catalog-align-gateway:
+    build: .
+    container_name: catalog-align-gateway
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+    environment:
+      - CATALOG_JSON_PATH=/app/data/catalog.json
+      - HIS_DICT_PATH=/app/data/his_dict.json
+      - LIS_MAPPING_PATH=/app/data/lis_mapping.json
+      - SQLITE_PATH=/app/data/alignment.db
+      - HMAC_KEY=${HMAC_KEY:-changeme}
+      - AUTH_TYPE=stub
+    restart: unless-stopped

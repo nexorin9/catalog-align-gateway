@@ -1,0 +1,41 @@
+{
+  "version_id": "v2026a",
+  "version_name": "2026年国家医保药品目录第一版",
+  "published_date": "2026-01-01",
+  "effective_date": "2026-01-01",
+  "published_by": "国家医保局",
+  "effective_date_range": {
+    "effective_date": "2026-01-01",
+    "start": "2026-01-01",
+    "end": "2026-12-31"
+  },
+  "list": [
+    {
+      "catalog_version_tag": "v2026a",
+      "drug_code": "D001",
+      "drug_name": "阿莫西林胶囊",
+      "spec": "0.5g×12粒",
+      "unit": "盒",
+      "reimbursement_rate": 0.8,
+      "reimbursement_category": "甲类"
+    },
+    {
+      "catalog_version_tag": "v2026a",
+      "drug_code": "D002",
+      "drug_name": "布洛芬片",
+      "spec": "0.2g×20片",
+      "unit": "盒",
+      "reimbursement_rate": 0.7,
+      "reimbursement_category": "乙类"
+    },
+    {
+      "catalog_version_tag": "v2026a",
+      "drug_code": "D003",
+      "drug_name": "对乙酰氨基酚片",
+      "spec": "0.5g×10片",
+      "unit": "盒",
+      "reimbursement_rate": 0.6,
+      "reimbursement_category": "乙类"
+    }
+  ]
+}
